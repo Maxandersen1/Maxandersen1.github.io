@@ -1,3 +1,4 @@
 cv-source.html
+*.pdf
 __pycache__/
 *.pyc
