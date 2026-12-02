@@ -1418,16 +1418,11 @@ button:active, .btn:active, .nav-link:active {
    Utskriftsanpassning (@media print)
    ========================================================================== */
 @media print {
-  @page {
-    size: A4;
-    margin: 9mm 11mm;
-  }
-
   body {
     background: #ffffff !important;
     color: #000000 !important;
-    font-size: 8.3pt;
-    line-height: 1.25;
+    font-size: 10pt;
+    line-height: 1.35;
   }
 
   .site-header,
@@ -1435,11 +1430,7 @@ button:active, .btn:active, .nav-link:active {
   .toast,
   .site-footer,
   .skip-link,
-  .copy-tag,
-  .hero-photo-wrapper,
-  .contact-box-actions,
-  .contact-method-action,
-  #contact {
+  .copy-tag {
     display: none !important;
   }
 
@@ -1449,101 +1440,22 @@ button:active, .btn:active, .nav-link:active {
   }
 
   .section {
-    padding: 5px 0 !important;
+    padding: 14px 0 !important;
     border-bottom: 1px solid #ddd !important;
-  }
-
-  .section:last-of-type {
-    border-bottom: none !important;
-  }
-
-  .section-title-wrap {
-    margin-bottom: 5px !important;
-    break-inside: avoid;
     page-break-inside: avoid;
-    break-after: avoid;
-    page-break-after: avoid;
-  }
-
-  .section-label {
-    font-size: 6.8pt !important;
-    margin-bottom: 1px !important;
-  }
-
-  .section-title {
-    font-size: 11.5pt !important;
   }
 
   .hero-section {
-    padding: 0 0 8px !important;
-    border-bottom: 1.5px solid #000 !important;
-  }
-
-  .hero-badge {
-    margin-bottom: 4px !important;
-    font-size: 7.5pt !important;
-    padding: 2px 8px !important;
+    padding: 0 0 16px !important;
+    border-bottom: 2px solid #000 !important;
   }
 
   .hero-title {
-    font-size: 17pt !important;
-    margin-bottom: 1px !important;
+    font-size: 22pt !important;
   }
 
-  .hero-subtitle {
-    font-size: 9.5pt !important;
-    margin-bottom: 4px !important;
-  }
-
-  .hero-desc {
-    font-size: 8.5pt !important;
-    margin-bottom: 6px !important;
-  }
-
-  .hero-quick-contact {
-    gap: 12px !important;
-    padding-top: 5px !important;
-    font-size: 8.2pt !important;
-  }
-
-  .about-layout {
-    display: grid !important;
-    grid-template-columns: 1.55fr 1fr !important;
-    gap: 14px !important;
-    align-items: start !important;
-  }
-
-  .about-prose p {
-    margin-bottom: 5px !important;
-  }
-
-  .personal-traits {
-    gap: 6px 10px !important;
-    margin-top: 8px !important;
-  }
-
-  .facts-list li {
-    padding: 3px 0 !important;
-    font-size: 7.9pt !important;
-  }
-
-  .skills-grid {
-    gap: 8px 14px !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  .projects-list {
-    gap: 6px 12px !important;
-    grid-template-columns: repeat(2, 1fr) !important;
-  }
-
-  .projects-list .project-item:last-child:nth-child(odd) {
-    grid-column: 1 / -1;
-  }
-
-  .edu-stack,
-  .exp-timeline {
-    gap: 6px !important;
+  .hero-photo-wrapper {
+    display: none !important;
   }
 
   .edu-entry,
@@ -1551,57 +1463,18 @@ button:active, .btn:active, .nav-link:active {
   .project-item,
   .facts-card,
   .trait-box,
-  .skills-group {
+  .skills-group,
+  .contact-box,
+  .contact-method-card {
     border: none !important;
-    padding: 3px 0 !important;
+    padding: 6px 0 !important;
     box-shadow: none !important;
     page-break-inside: avoid;
-    break-inside: avoid;
-  }
-
-  .facts-row {
-    padding: 3px 0 !important;
-    font-size: 8pt !important;
-  }
-
-  .exp-bullets {
-    margin: 3px 0 !important;
-  }
-
-  .exp-bullets li {
-    margin-bottom: 2px !important;
-  }
-
-  .other-exp-box {
-    padding: 6px 10px !important;
-  }
-
-  .courses-pills,
-  .clean-tag-list,
-  .exp-tags,
-  .project-tools {
-    gap: 3px !important;
   }
 
   .course-pill, .clean-tag, .exp-tag {
     background: transparent !important;
     border: 1px solid #bbb !important;
     color: #000 !important;
-    font-size: 7.4pt !important;
-    padding: 1px 5px !important;
-  }
-
-  .project-item-title {
-    font-size: 9.5pt !important;
-    margin-bottom: 2px !important;
-  }
-
-  .project-item-desc {
-    font-size: 8pt !important;
-    margin-bottom: 4px !important;
-  }
-
-  .project-github-link {
-    font-size: 7.6pt !important;
   }
 }
