@@ -13,7 +13,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 ITERATIONS = 310_000
 
 HTML_TEMPLATE = """<!DOCTYPE html>
-<html lang="sv">
+<html lang="sv" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,172 +27,169 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       padding: 0;
     }}
     :root {{
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #0f172a;
-      --muted: #475569;
-      --border: #e2e8f0;
-      --accent: #2563eb;
-      --accent-hover: #1d4ed8;
-      --error: #dc2626;
-      --error-bg: #fef2f2;
+      --bg-page: #fafaf9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f4f4f5;
+      --text-main: #18181b;
+      --text-secondary: #52525b;
+      --text-muted: #71717a;
+      --border-color: #e4e4e7;
+      --border-dark: #d4d4d8;
+      --accent: #005596;
+      --accent-hover: #003e6e;
+      --error: #b91c1c;
     }}
-    @media (prefers-color-scheme: dark) {{
-      :root {{
-        --bg: #0f172a;
-        --card: #1e293b;
-        --text: #f1f5f9;
-        --muted: #94a3b8;
-        --border: #334155;
-        --accent: #3b82f6;
-        --accent-hover: #2563eb;
-        --error: #f87171;
-        --error-bg: rgba(220, 38, 38, 0.12);
-      }}
+    [data-theme="dark"] {{
+      --bg-page: #0f1115;
+      --bg-surface: #16181d;
+      --bg-subtle: #1e2127;
+      --text-main: #f4f4f5;
+      --text-secondary: #a1a1aa;
+      --text-muted: #71717a;
+      --border-color: #262930;
+      --border-dark: #3a3f4a;
+      --accent: #38bdf8;
+      --accent-hover: #7dd3fc;
+      --error: #f87171;
     }}
     body {{
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
+      background-color: var(--bg-page);
+      color: var(--text-main);
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 1.5rem;
-      line-height: 1.5;
+      padding: 24px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
     }}
-    .lock-card {{
+    .gate {{
       width: 100%;
-      max-width: 420px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 2.25rem 2rem;
-      box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+      max-width: 380px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 32px 28px;
     }}
-    .lock-icon {{
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: rgba(37, 99, 235, 0.1);
+    .gate-label {{
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--accent);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      margin-bottom: 1.25rem;
+      margin-bottom: 6px;
     }}
     h1 {{
-      font-size: 1.35rem;
+      font-size: 22px;
       font-weight: 700;
       letter-spacing: -0.02em;
-      margin-bottom: 0.4rem;
+      color: var(--text-main);
+      margin-bottom: 6px;
     }}
     .subtitle {{
-      font-size: 0.94rem;
-      color: var(--muted);
-      margin-bottom: 1.5rem;
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 22px;
     }}
     label {{
       display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      margin-bottom: 0.45rem;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 6px;
     }}
     .input-row {{
       position: relative;
-      margin-bottom: 1rem;
+      margin-bottom: 12px;
     }}
     input[type="password"],
     input[type="text"] {{
       width: 100%;
-      padding: 0.75rem 2.75rem 0.75rem 0.9rem;
-      font-size: 1rem;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--bg);
-      color: var(--text);
+      padding: 10px 56px 10px 12px;
+      font-size: 15px;
+      font-family: inherit;
+      border: 1px solid var(--border-dark);
+      border-radius: 6px;
+      background: var(--bg-page);
+      color: var(--text-main);
       outline: none;
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      transition: border-color 150ms ease;
     }}
     input:focus {{
       border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
     }}
     .toggle-pw {{
       position: absolute;
-      right: 0.65rem;
+      right: 10px;
       top: 50%;
       transform: translateY(-50%);
       background: none;
       border: none;
-      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
       cursor: pointer;
-      padding: 0.25rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      padding: 4px;
     }}
     .toggle-pw:hover {{
-      color: var(--text);
+      color: var(--text-main);
     }}
     .submit-btn {{
       width: 100%;
-      padding: 0.8rem 1rem;
-      font-size: 0.98rem;
+      padding: 10px 16px;
+      font-size: 14px;
       font-weight: 600;
+      font-family: inherit;
       color: #ffffff;
       background: var(--accent);
       border: none;
-      border-radius: 10px;
+      border-radius: 6px;
       cursor: pointer;
-      transition: background-color 0.15s ease, opacity 0.15s ease;
+      transition: background-color 150ms ease, opacity 150ms ease;
+    }}
+    [data-theme="dark"] .submit-btn {{
+      color: #0f1115;
     }}
     .submit-btn:hover {{
       background: var(--accent-hover);
     }}
     .submit-btn:disabled {{
-      opacity: 0.65;
+      opacity: 0.6;
       cursor: not-allowed;
     }}
     .error-msg {{
       display: none;
-      margin-top: 0.9rem;
-      padding: 0.65rem 0.85rem;
-      border-radius: 8px;
-      background: var(--error-bg);
+      margin-top: 10px;
       color: var(--error);
-      font-size: 0.88rem;
-      font-weight: 500;
+      font-size: 13px;
     }}
     .error-msg.visible {{
       display: block;
     }}
   </style>
+  <script>
+    if (localStorage.getItem("theme") === "dark") {{
+      document.documentElement.setAttribute("data-theme", "dark");
+    }}
+  </script>
 </head>
 <body>
-  <main class="lock-card">
-    <div class="lock-icon" aria-hidden="true">
-      <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
-        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-      </svg>
-    </div>
+  <main class="gate">
+    <span class="gate-label">CV &amp; Portfölj</span>
     <h1>Max Andersen Frisk</h1>
-    <p class="subtitle">Detta CV är lösenordsskyddat. Ange koden du fått för att visa innehållet.</p>
+    <p class="subtitle">Ange koden du fått för att öppna sidan.</p>
 
     <form id="unlock-form" autocomplete="off">
-      <label for="pw-input">Lösenord</label>
+      <label for="pw-input">Kod</label>
       <div class="input-row">
-        <input id="pw-input" type="password" placeholder="Ange lösenord..." required autofocus>
-        <button type="button" id="toggle-pw" class="toggle-pw" aria-label="Visa lösenord">
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
-            <circle cx="12" cy="12" r="3"></circle>
-          </svg>
-        </button>
+        <input id="pw-input" type="password" required autofocus>
+        <button type="button" id="toggle-pw" class="toggle-pw">Visa</button>
       </div>
-      <button type="submit" id="submit-btn" class="submit-btn">Öppna CV</button>
-      <p id="error-msg" class="error-msg" role="alert">Fel lösenord. Kontrollera koden och försök igen.</p>
+      <button type="submit" id="submit-btn" class="submit-btn">Öppna</button>
+      <p id="error-msg" class="error-msg" role="alert">Fel kod. Försök igen.</p>
     </form>
   </main>
 
@@ -221,14 +218,14 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       toggleBtn.addEventListener("click", () => {{
         const isPw = pwInput.type === "password";
         pwInput.type = isPw ? "text" : "password";
-        toggleBtn.setAttribute("aria-label", isPw ? "Dölj lösenord" : "Visa lösenord");
+        toggleBtn.textContent = isPw ? "Dölj" : "Visa";
       }});
 
       form.addEventListener("submit", async (e) => {{
         e.preventDefault();
         errorMsg.classList.remove("visible");
         submitBtn.disabled = true;
-        submitBtn.textContent = "Låser upp...";
+        submitBtn.textContent = "Öppnar...";
 
         try {{
           const enc = new TextEncoder();
@@ -266,7 +263,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         }} catch (_err) {{
           errorMsg.classList.add("visible");
           submitBtn.disabled = false;
-          submitBtn.textContent = "Öppna CV";
+          submitBtn.textContent = "Öppna";
           pwInput.select();
         }}
       }});
