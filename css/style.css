@@ -227,6 +227,34 @@ a:hover {
   border-color: var(--border-dark);
 }
 
+.lang-toggle {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  color: var(--text-muted);
+  height: 36px;
+  padding: 0 10px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color var(--transition-smooth), background-color var(--transition-smooth), color var(--transition-smooth);
+}
+.lang-toggle:hover {
+  border-color: var(--border-dark);
+  background: var(--bg-subtle);
+}
+.lang-toggle .lang-opt.active {
+  color: var(--text-main);
+  font-weight: 700;
+}
+.lang-toggle .lang-sep {
+  color: var(--border-dark);
+}
+
 /* Temaväxlare ikoner */
 .sun-icon { display: none; }
 .moon-icon { display: block; }

@@ -13,12 +13,12 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 ITERATIONS = 310_000
 
 HTML_TEMPLATE = """<!DOCTYPE html>
-<html lang="sv" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Max Andersen Frisk — CV &amp; Portfölj</title>
-  <meta name="description" content="Lösenordsskyddat CV och portfölj för Max Andersen Frisk.">
+  <title>Max Andersen Frisk — CV &amp; Portfolio</title>
+  <meta name="description" content="Password-protected CV and portfolio for Max Andersen Frisk.">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <style>
     *, *::before, *::after {{
@@ -178,18 +178,18 @@ HTML_TEMPLATE = """<!DOCTYPE html>
 </head>
 <body>
   <main class="gate">
-    <span class="gate-label">CV &amp; Portfölj</span>
+    <span class="gate-label" id="gate-label">CV &amp; Portfolio</span>
     <h1>Max Andersen Frisk</h1>
-    <p class="subtitle">Ange koden du fått för att öppna sidan.</p>
+    <p class="subtitle" id="gate-subtitle">Enter the access code to open the site.</p>
 
     <form id="unlock-form" autocomplete="off">
-      <label for="pw-input">Kod</label>
+      <label for="pw-input" id="gate-pw-label">Code</label>
       <div class="input-row">
         <input id="pw-input" type="password" required autofocus>
-        <button type="button" id="toggle-pw" class="toggle-pw">Visa</button>
+        <button type="button" id="toggle-pw" class="toggle-pw">Show</button>
       </div>
-      <button type="submit" id="submit-btn" class="submit-btn">Öppna</button>
-      <p id="error-msg" class="error-msg" role="alert">Fel kod. Försök igen.</p>
+      <button type="submit" id="submit-btn" class="submit-btn">Open</button>
+      <p id="error-msg" class="error-msg" role="alert">Incorrect code. Please try again.</p>
     </form>
   </main>
 
@@ -199,6 +199,42 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       const IV_B64 = "{iv_b64}";
       const CIPHER_B64 = "{cipher_b64}";
       const ITERATIONS = {iterations};
+
+      const isSv = localStorage.getItem("lang") === "sv";
+      const ui = isSv
+        ? {{
+            label: "CV & Portfölj",
+            subtitle: "Ange koden du fått för att öppna sidan.",
+            pwLabel: "Kod",
+            show: "Visa",
+            hide: "Dölj",
+            open: "Öppna",
+            opening: "Öppnar...",
+            error: "Fel kod. Försök igen.",
+            title: "Max Andersen Frisk — CV & Portfölj"
+          }}
+        : {{
+            label: "CV & Portfolio",
+            subtitle: "Enter the access code to open the site.",
+            pwLabel: "Code",
+            show: "Show",
+            hide: "Hide",
+            open: "Open",
+            opening: "Opening...",
+            error: "Incorrect code. Please try again.",
+            title: "Max Andersen Frisk — CV & Portfolio"
+          }};
+
+      if (isSv) {{
+        document.documentElement.lang = "sv";
+        document.title = ui.title;
+        document.getElementById("gate-label").textContent = ui.label;
+        document.getElementById("gate-subtitle").textContent = ui.subtitle;
+        document.getElementById("gate-pw-label").textContent = ui.pwLabel;
+        document.getElementById("toggle-pw").textContent = ui.show;
+        document.getElementById("submit-btn").textContent = ui.open;
+        document.getElementById("error-msg").textContent = ui.error;
+      }}
 
       function b64ToBytes(b64) {{
         const bin = atob(b64);
@@ -218,13 +254,13 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       toggleBtn.addEventListener("click", () => {{
         const isPw = pwInput.type === "password";
         pwInput.type = isPw ? "text" : "password";
-        toggleBtn.textContent = isPw ? "Dölj" : "Visa";
+        toggleBtn.textContent = isPw ? ui.hide : ui.show;
       }});
 
       async function unlockWithPassword(password, fromHash) {{
         errorMsg.classList.remove("visible");
         submitBtn.disabled = true;
-        submitBtn.textContent = "Öppnar...";
+        submitBtn.textContent = ui.opening;
 
         try {{
           const enc = new TextEncoder();
@@ -265,7 +301,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           document.close();
         }} catch (_err) {{
           submitBtn.disabled = false;
-          submitBtn.textContent = "Öppna";
+          submitBtn.textContent = ui.open;
           if (!fromHash) {{
             errorMsg.classList.add("visible");
             pwInput.select();
