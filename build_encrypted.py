@@ -221,8 +221,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
         toggleBtn.textContent = isPw ? "Dölj" : "Visa";
       }});
 
-      form.addEventListener("submit", async (e) => {{
-        e.preventDefault();
+      async function unlockWithPassword(password, fromHash) {{
         errorMsg.classList.remove("visible");
         submitBtn.disabled = true;
         submitBtn.textContent = "Öppnar...";
@@ -231,7 +230,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
           const enc = new TextEncoder();
           const keyMaterial = await window.crypto.subtle.importKey(
             "raw",
-            enc.encode(pwInput.value),
+            enc.encode(password),
             "PBKDF2",
             false,
             ["deriveKey"]
@@ -256,17 +255,36 @@ HTML_TEMPLATE = """<!DOCTYPE html>
             b64ToBytes(CIPHER_B64)
           );
 
+          if (window.location.hash) {{
+            history.replaceState(null, "", window.location.pathname + window.location.search);
+          }}
+
           const html = new TextDecoder().decode(decryptedBuffer);
           document.open();
           document.write(html);
           document.close();
         }} catch (_err) {{
-          errorMsg.classList.add("visible");
           submitBtn.disabled = false;
           submitBtn.textContent = "Öppna";
-          pwInput.select();
+          if (!fromHash) {{
+            errorMsg.classList.add("visible");
+            pwInput.select();
+          }}
         }}
+      }}
+
+      form.addEventListener("submit", (e) => {{
+        e.preventDefault();
+        unlockWithPassword(pwInput.value, false);
       }});
+
+      if (window.location.hash && window.location.hash.length > 1) {{
+        const rawHash = decodeURIComponent(window.location.hash.slice(1));
+        const hashPw = rawHash.startsWith("kod=") ? rawHash.slice(4) : rawHash;
+        if (hashPw) {{
+          unlockWithPassword(hashPw, true);
+        }}
+      }}
     }})();
   </script>
 </body>
