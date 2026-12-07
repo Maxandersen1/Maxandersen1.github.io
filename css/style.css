@@ -297,7 +297,7 @@ a:hover {
 
 .hero-container {
   display: grid;
-  grid-template-columns: 1fr 220px;
+  grid-template-columns: 1fr;
   gap: 48px;
   align-items: start;
 }
